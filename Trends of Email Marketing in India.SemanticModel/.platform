@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Trends of Email Marketing in India"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f5dbf76b-2fe3-4fbc-a018-c838e59b2c0a"
+  }
+}

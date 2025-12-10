@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Trends of Email Marketing in India"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "219586e5-8b1c-4e56-9bff-4d2738884302"
+  }
+}

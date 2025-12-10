@@ -1,0 +1,151 @@
+table TBL_CustomerProfileData
+	lineageTag: 1878fe72-33f4-4685-acdd-132eed1824f1
+
+	column Id
+		dataType: string
+		lineageTag: 815e16b6-a042-4380-9a90-649ed0b9836b
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 74337b1e-904b-40f2-a638-427c989f57a1
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 91372e65-4c06-414b-93a1-b33535962480
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 912f85b5-7ee3-431d-850a-dae078c1bf4f
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 6a2055f8-044d-43fd-a4af-d22c2648420d
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column GenderCode
+		dataType: string
+		lineageTag: 026656c8-889f-4ced-9d07-cb399a67f508
+		summarizeBy: none
+		sourceColumn: GenderCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: string
+		lineageTag: 91ee8adc-3bf5-4966-85f7-80479f490b4e
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: de3a05fe-0ca4-4251-a42b-9e3acc7bea1b
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enrolled on '
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e798a85a-bf42-4b59-ad44-dd256cba7f94
+		summarizeBy: none
+		sourceColumn: "Enrolled on "
+
+		variation Variation
+			isDefault
+			relationship: bbc595bd-7163-4a0c-871f-c6a6a4670162
+			defaultHierarchy: LocalDateTable_a2d504b8-a4ee-4bdc-8951-5edead6bc96a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Living status'
+		dataType: string
+		lineageTag: 6e92cfe0-857b-454b-83fc-c2d2c35df3d6
+		summarizeBy: none
+		sourceColumn: Living status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 37d3701d-d066-4d2a-9709-bcb7c3d96bcf
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 2e6f094b-000e-4feb-a376-ca70f8fdf71b
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('TBL_CustomerProfileData'[Enrolled on ] )
+		formatString: 0
+		lineageTag: be6c4f1f-b02e-4b92-a1ed-dd03163437bf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = MONTH('TBL_CustomerProfileData'[Enrolled on ] )
+		formatString: 0
+		lineageTag: d386552f-6076-4192-b31b-0b05a7374df5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('TBL_CustomerProfileData'[Enrolled on ] )
+		formatString: 0
+		lineageTag: e8147265-9017-4caa-8438-ba2c074bfbc8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TBL_CustomerProfileData = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\V SAI CHARAN\Downloads\P4 Trends of Email Marketing in India (1).xlsx"), null, true),
+				    TBL_CustomerProfileData_Sheet = Source{[Item="TBL_CustomerProfileData",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(TBL_CustomerProfileData_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Id", type text}, {"Type", type text}, {"Status", type text}, {"City", type text}, {"State", type text}, {"PostalCode", Int64.Type}, {"GenderCode", type text}, {"BirthDate", type any}, {"MaritalStatus", type text}, {"Enrolled on ", type date}, {"Living status", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Age", each Duration.Days(Date.From(DateTime.LocalNow()) -[BirthDate])/365.25),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Age", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each ([City] <> null)),
+				    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows","M","Married",Replacer.ReplaceText,{"MaritalStatus"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","U","Unmarried",Replacer.ReplaceText,{"MaritalStatus"}),
+				    #"Added Custom1" = Table.AddColumn(#"Replaced Value1", "AgeGroup", each Text.From(Number.RoundDown([Age]/10)*10)&"-" & Text.From(Number.RoundDown([Age]/10)*10 +9)),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom1",{"PostalCode"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

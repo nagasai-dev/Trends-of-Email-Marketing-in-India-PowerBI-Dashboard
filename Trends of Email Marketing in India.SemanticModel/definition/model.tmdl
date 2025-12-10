@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["TBL_CustomerProfileData"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table TBL_CustomerProfileData
+ref table DateTableTemplate_fe0732d1-f36a-42cc-a1ea-508bb2f929f4
+ref table LocalDateTable_a2d504b8-a4ee-4bdc-8951-5edead6bc96a
+
+ref cultureInfo en-US
+

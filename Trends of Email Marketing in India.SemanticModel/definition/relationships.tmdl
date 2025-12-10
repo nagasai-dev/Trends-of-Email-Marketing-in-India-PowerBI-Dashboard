@@ -1,0 +1,5 @@
+relationship bbc595bd-7163-4a0c-871f-c6a6a4670162
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TBL_CustomerProfileData.'Enrolled on '
+	toColumn: LocalDateTable_a2d504b8-a4ee-4bdc-8951-5edead6bc96a.Date
+
